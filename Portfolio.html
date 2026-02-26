@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harsukhman Singh Riyat | Projects Portfolio</title>
+  <meta name="description" content="Projects portfolio: AI chatbot, AWS security review, ethical hacking lab, and AI research study." />
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,0.06);
+      --panel-2: rgba(255,255,255,0.08);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --faint: rgba(255,255,255,0.55);
+      --line: rgba(255,255,255,0.14);
+      --accent: #4aa3ff;
+      --accent2:#7c5cff;
+      --radius: 16px;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --max: 1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 500px at 20% 10%, rgba(74,163,255,0.25), transparent 60%),
+        radial-gradient(900px 450px at 80% 20%, rgba(124,92,255,0.22), transparent 55%),
+        radial-gradient(900px 520px at 50% 90%, rgba(52,211,153,0.12), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ opacity:.92; }
+
+    .container{ max-width: var(--max); margin:0 auto; padding: 0 18px; }
+    .nav{
+      position: sticky; top:0; z-index:1000;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,0.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 12px 0;
+      gap: 12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; letter-spacing:0.2px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(74,163,255,0.12);
+    }
+    .links{
+      display:flex; gap: 14px; flex-wrap:wrap; justify-content:flex-end;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .links a{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .links a:hover{ border-color: var(--line); background: rgba(255,255,255,0.03); }
+
+    .hero{ padding: 54px 0 28px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card{
+      padding: 26px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(700px 200px at 20% 0%, rgba(74,163,255,0.18), transparent 60%),
+                  radial-gradient(600px 240px at 100% 40%, rgba(124,92,255,0.18), transparent 60%);
+      pointer-events:none;
+    }
+    .hero-card > *{ position:relative; }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 65ch;
+    }
+    .badge-row{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin: 14px 0 18px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size: 13px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+    .badge b{ color: var(--text); font-weight:600; }
+
+    .cta{ display:flex; flex-wrap:wrap; gap: 10px; margin-top: 8px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn.primary{
+      border-color: rgba(74,163,255,0.45);
+      background: linear-gradient(135deg, rgba(74,163,255,0.22), rgba(124,92,255,0.18));
+    }
+    .btn:hover{ transform: translateY(-1px); transition: transform .15s ease; }
+
+    .side-card{ padding: 18px; }
+    .side-title{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pill{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .side-card ul{ margin: 10px 0 0; padding: 0 0 0 18px; color: var(--muted); }
+    .side-card li{ margin: 8px 0; }
+    .side-card b{ color: var(--text); }
+
+    section{ padding: 26px 0; }
+    .section-head{
+      display:flex; align-items:baseline; justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2{ margin:0; font-size: 18px; letter-spacing: 0.2px; }
+    .hint{ color: var(--faint); font-size: 13px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .proj{
+      grid-column: span 6;
+      padding: 18px;
+      transition: transform .15s ease, background .15s ease;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 40px rgba(0,0,0,.22);
+    }
+    .proj:hover{ transform: translateY(-2px); background: var(--panel-2); }
+    .proj h3{ margin: 0 0 8px; font-size: 16px; letter-spacing: -0.2px; }
+    .meta{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 12px; }
+    .tag{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+    }
+    .split{ display:grid; grid-template-columns: 1fr; gap: 10px; color: var(--muted); font-size: 14px; }
+    .split b{ color: var(--text); font-weight: 600; }
+
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px; }
+    .mini{
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .mini:hover{ transform: translateY(-1px); transition: transform .15s ease; }
+
+    .skills{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .skill-card{
+      grid-column: span 4;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .skill-card h3{ margin:0 0 10px; font-size: 14px; color: var(--text); }
+    .bullets{ margin:0; padding:0 0 0 18px; color: var(--muted); font-size: 14px; }
+    .bullets li{ margin: 7px 0; }
+
+    footer{
+      padding: 26px 0 40px;
+      color: var(--faint);
+      font-size: 13px;
+    }
+    .foot{
+      display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .proj{ grid-column: span 12; }
+      .skill-card{ grid-column: span 12; }
+      .links{ gap: 8px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>HSR • Projects</span>
+        </div>
+        <div class="links">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#focus">Focus</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="card hero-card">
+          <h1>Harsukhman Singh Riyat</h1>
+          <p class="sub">
+            A project portfolio highlighting applied work in <b>AI systems</b>, <b>cloud security</b>, and
+            <b>cybersecurity engineering</b>.
+          </p>
+
+          <div class="badge-row">
+            <div class="badge"><b>M.Eng, Artificial Intelligence</b> • Johns Hopkins (May 2027)</div>
+            <div class="badge"><b>U.S. Citizen</b> • Security Clearance Eligible</div>
+            <div class="badge"><b>GitHub</b> • <span style="font-family:var(--mono)">github.com/harsukh13</span></div>
+          </div>
+
+          <div class="cta">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="https://github.com/harsukh13" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/harsukhman-riyat-04647b24a" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <aside class="card side-card">
+          <div class="side-title">
+            <h2 style="margin:0; font-size:16px;">Overview</h2>
+            <span class="pill">Selected Work</span>
+          </div>
+          <ul>
+            <li><b>LLM Chatbot</b> with local models and Chainlit interface</li>
+            <li><b>AWS Security Review</b> across EC2, S3, and IAM configurations</li>
+            <li><b>Ethical Hacking Labs</b> using Kali Linux, Nmap, SQLmap, Wireshark</li>
+            <li><b>AI Research</b> for website integration and accessibility improvements</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <div class="hint">Selected technical projects demonstrating applied AI, cloud security, and cybersecurity fundamentals.</div>
+      </div>
+
+      <div class="grid">
+        <!-- Project 1 -->
+        <article class="proj">
+          <h3>AI Chatbot Development (LLM + Chainlit)</h3>
+          <div class="meta">
+            <span class="tag">Python (OOP)</span>
+            <span class="tag">LLaMA 2</span>
+            <span class="tag">Orca</span>
+            <span class="tag">Hugging Face</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">Chainlit</span>
+          </div>
+          <div class="split">
+            <div><b>Objective:</b> Build an interactive conversational system capable of contextual, reliable responses.</div>
+            <div><b>Approach:</b> Integrated local LLMs (LLaMA 2, Orca) and Hugging Face models. Applied prompt engineering to support conversational memory and improve response quality.</div>
+            <div><b>Delivery:</b> Implemented a real-time chat interface using Chainlit and maintained version control on GitHub.</div>
+          </div>
+          <div class="actions">
+            <a class="mini" href="https://github.com/harsukh13" target="_blank" rel="noreferrer">Repository</a>
+            <a class="mini" href="#contact">Request Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="proj">
+          <h3>AWS Cloud & Security Configuration Review</h3>
+          <div class="meta">
+            <span class="tag">AWS EC2</span>
+            <span class="tag">AWS S3</span>
+            <span class="tag">AWS IAM</span>
+            <span class="tag">Access Controls</span>
+            <span class="tag">Cloud Security</span>
+          </div>
+          <div class="split">
+            <div><b>Objective:</b> Assess cloud environments for configuration risk and exposure pathways.</div>
+            <div><b>Approach:</b> Reviewed IAM permissions, S3 bucket policies, and EC2 security groups to identify misconfigurations and hardening opportunities.</div>
+            <div><b>Outcome:</b> Documented prioritized remediation recommendations to reduce unauthorized access risk.</div>
+          </div>
+          <div class="actions">
+            <a class="mini" href="#contact">Discuss Details</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="proj">
+          <h3>Cybersecurity & Ethical Hacking Lab</h3>
+          <div class="meta">
+            <span class="tag">Kali Linux</span>
+            <span class="tag">Metasploit</span>
+            <span class="tag">Nmap</span>
+            <span class="tag">SQLmap</span>
+            <span class="tag">Wireshark</span>
+          </div>
+          <div class="split">
+            <div><b>Objective:</b> Perform controlled security testing to identify network and web application vulnerabilities in lab environments.</div>
+            <div><b>Approach:</b> Conducted service discovery and enumeration, analyzed packet traffic, and tested common web vulnerabilities using standard security tooling.</div>
+            <div><b>Skills:</b> Attack surface analysis, misconfiguration identification, and foundational penetration testing workflows.</div>
+          </div>
+          <div class="actions">
+            <a class="mini" href="#contact">Lab Walkthrough</a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="proj">
+          <h3>AI Website Integration Research (Montgomery County HHS)</h3>
+          <div class="meta">
+            <span class="tag">AI Research</span>
+            <span class="tag">UX/UI</span>
+            <span class="tag">Accessibility</span>
+            <span class="tag">Public Service</span>
+          </div>
+          <div class="split">
+            <div><b>Objective:</b> Improve website accessibility and stakeholder usability through AI-assisted support and UX recommendations.</div>
+            <div><b>Approach:</b> Evaluated AI tools for website integration, proposed an AI solution, and presented UX/UI improvements to increase accessibility.</div>
+            <div><b>Outcome:</b> Delivered actionable recommendations aimed at improving stakeholder understanding and digital experience.</div>
+          </div>
+          <div class="actions">
+            <a class="mini" href="#contact">View Summary</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <div class="hint">Capabilities mapped directly to the projects above.</div>
+      </div>
+
+      <div class="skills">
+        <div class="skill-card">
+          <h3>Security & Risk</h3>
+          <ul class="bullets">
+            <li>Security monitoring and alert triage concepts</li>
+            <li>Risk assessment and remediation documentation</li>
+            <li>Vulnerability and security testing fundamentals</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3>Cloud & Networking</h3>
+          <ul class="bullets">
+            <li>AWS fundamentals: EC2, S3, IAM</li>
+            <li>Access control models and exposure review</li>
+            <li>Networking fundamentals: TCP/IP, ports, protocols</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3>AI & Engineering</h3>
+          <ul class="bullets">
+            <li>Python (object-oriented), prompt engineering</li>
+            <li>LLM integration (local + Hugging Face)</li>
+            <li>Technical documentation and reporting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOCUS -->
+  <section id="focus">
+    <div class="container">
+      <div class="section-head">
+        <h2>Current Focus</h2>
+        <div class="hint">Areas I’m actively developing and exploring.</div>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <div style="color:var(--muted); font-size:14px;">
+          <p style="margin:0 0 8px;">
+            I’m focused on responsible AI use in security workflows and improving operational security through automation.
+          </p>
+          <ul class="bullets" style="margin:0;">
+            <li>AI-assisted alert enrichment and triage (SOC workflows)</li>
+            <li>Cloud security posture improvements (least privilege, exposure reduction)</li>
+            <li>Secure-use policy development for AI tools (data handling and risk controls)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <div class="hint">For interviews, collaboration, or project walkthroughs.</div>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+          <div style="color:var(--muted);">
+            <div style="font-weight:700; color:var(--text);">Let’s connect</div>
+            <div>Email: <span style="font-family:var(--mono);">hsriyat1@gmail.com</span></div>
+            <div>Location: Frederick, MD • Open to hybrid/on-site opportunities</div>
+          </div>
+          <div class="cta" style="margin:0;">
+            <a class="btn primary" href="mailto:hsriyat1@gmail.com">Email</a>
+            <a class="btn" href="https://github.com/harsukh13" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/harsukhman-riyat-04647b24a" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>© <span id="y"></span> Harsukhman Singh Riyat • Projects Portfolio</div>
+        <div>Single-page layout • HTML/CSS</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
